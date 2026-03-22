@@ -1,0 +1,48 @@
+<div class="map-wrapper">
+  <!-- Toolbar -->
+  <mat-toolbar class="app-toolbar" color="primary">
+    <span class="toolbar-title">
+      <span class="toolbar-icon">🐕</span>
+      Hundetracker
+    </span>
+    <span class="spacer"></span>
+
+    <!-- Connection indicator -->
+    <div class="connection-badge" [class.connected]="connected()">
+      <span class="connection-dot"></span>
+      {{ connected() ? 'Live' : 'Verbinde…' }}
+    </div>
+
+    <button mat-icon-button (click)="logout()" aria-label="Abmelden">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <!-- Map container -->
+  <div #mapContainer class="map-container"></div>
+
+  <!-- Tracker chips bar -->
+  <div class="tracker-bar">
+    @let t = trackers();
+    @if (t) {
+      @for (tracker of t; track tracker.id) {
+        <button
+          class="tracker-chip"
+          [class.online]="tracker.isOnline"
+          [class.brown]="tracker.color === 'brown'"
+          [class.white]="tracker.color === 'white'"
+          (click)="centerOnTracker(tracker.id)"
+          (dblclick)="showTrackerInfo(tracker.id)"
+        >
+          <span class="chip-dot"></span>
+          <span class="chip-name">{{ tracker.name }}</span>
+          @if (tracker.lastUpdate) {
+            <span class="chip-time">{{ tracker.lastUpdate | date:'HH:mm' }}</span>
+          }
+        </button>
+      }
+    } @else {
+      <span class="waiting-text">Warte auf Tracker-Daten…</span>
+    }
+  </div>
+</div>
